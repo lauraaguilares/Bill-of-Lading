@@ -12,5 +12,5 @@ jobs:
     steps:
       - name: Llamar al endpoint del cron
         run: |
-          curl -sf "https://bill-of-lading.onrender.com/cron/send-weeklies?secret=${{ secrets.CRON_SECRET }}" \
+          curl -sf --max-time 180 "https://bill-of-lading-1.onrender.com/cron/send-weeklies?secret=${{ secrets.CRON_SECRET }}" \
             || (echo "El envío semanal de weeklies falló" && exit 1)
