@@ -36,24 +36,24 @@ output.calc{display:block;font-weight:600;padding:9px 0}
 [data-f]{padding:8px;margin:0 -8px;border-radius:8px;background:var(--b,transparent)}.g>[data-f]:not(.w){margin:0}[data-f][data-st=""],[data-f][data-st=ok]{padding-block:0}label.c[data-st=tw]{background:var(--b);border-radius:6px;padding-inline:6px}
 #dts .g{gap:6px}#dts .aux{margin-bottom:6px}
 .dr[data-f]{display:grid;grid-template-columns:26px minmax(0,1fr) 156px;gap:2px 8px;align-items:center;margin:0;padding:8px;border:1px solid var(--line)}.dr .ic{font-size:20px}.dr input,.dr output.calc{margin:0;padding-block:8px}.dr output.calc{font-size:16px;text-align:right}.dl b{font-weight:500;font-size:15px}.dl small{display:block;color:var(--soft);font-size:14px;font-weight:400}.dl small:empty{display:none}.dl .iss{color:var(--red);font-weight:600}.dr .tag{grid-column:2/-1;margin:0}#dts .dr[data-st=tw] .tag,#dts .dr[data-st=ok] .tag{display:none}.dr.hit{outline:3px solid var(--gold)}
-#vC{max-height:calc(100vh - 100px);overflow:auto}#cal table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:20px}#cal caption{text-align:left;font-weight:700;font-size:20px;padding:6px 0}#cal th{font-size:14px;font-weight:600;color:var(--soft);padding:4px;text-align:left}#cal abbr{text-decoration:none}#cal td{border:1px solid var(--line);vertical-align:top;height:74px;padding:4px}#cal .we{background:light-dark(#eef2f5,#182936)}#cal .no{border:0}#cal .td{box-shadow:inset 0 0 0 2px var(--navy)}
+#cal table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:20px}#cal caption{text-align:left;font-weight:700;font-size:20px;padding:6px 0}#cal th{font-size:14px;font-weight:600;color:var(--soft);padding:4px;text-align:left}#cal abbr{text-decoration:none}#cal td{border:1px solid var(--line);vertical-align:top;height:74px;padding:4px}#cal .we{background:light-dark(#eef2f5,#182936)}#cal .no{border:0}#cal .td{box-shadow:inset 0 0 0 2px var(--navy)}
 #cal .n{display:block;font-weight:600;font-size:14px}#cal i{font-style:normal;font-weight:500;color:var(--soft)}#cal .ho{display:block;font-size:13px;line-height:1.2;color:var(--soft);margin-bottom:3px}
 #cal button{display:flex;gap:4px;width:100%;min-height:28px;padding:4px 5px;margin-top:3px;border-radius:5px;font-size:13px;line-height:1.2;text-align:left;font-weight:500;background:light-dark(#dfe9f1,#28465b);border-color:transparent}#cal button>span:first-child{flex:none;width:18px;text-align:center}#cal .L{background:var(--gold);color:#13222e;font-weight:700}#cal .D{background:#2c7a55;color:#fff;font-weight:700}#cal .x{background:light-dark(#fff,#2a1c1c);border:2px solid var(--red);color:var(--red);font-weight:700}
 #cal p{margin:0 0 6px}.cg{color:light-dark(#1e6145,#8fd6b3)}.cb,#cal li{color:var(--red)}#cal ul{margin:0 0 12px;padding-left:20px;font-size:15px}
-@media(max-width:860px){#vC{max-height:none}#cal td{height:52px;padding:2px}#cal .t,#cal i,#cal .ho{display:none}#cal button{justify-content:center;min-height:32px;padding:2px;font-size:17px}}
+@media(max-width:860px){#cal td{height:52px;padding:2px}#cal .t,#cal i,#cal .ho{display:none}#cal button{justify-content:center;min-height:32px;padding:2px;font-size:17px}}
 .sub{margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--line);font-size:16px}.nb [data-f=transD]{order:1}.nb [data-f=cross]~.sub,.nb [data-f=cross]~.sub~*{order:2}
 .xr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:15px}.xr input{margin:0!important}#xt .xr{padding:8px 0}
 .tag{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:4px}.tag:empty{display:none}.tag button{min-height:36px;padding:4px 14px;font-size:15px}
 #lg{margin-bottom:24px;display:grid;gap:8px}.lgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lgb button{background:var(--b);padding:8px 6px;font-size:15px;line-height:1.2}.lgb button b{display:block;font-size:24px}.lgb button[aria-pressed=true]{outline:3px solid var(--navy)}
 #twS{margin-bottom:24px}.tw{display:flex;gap:8px;align-items:end}#twR{font-size:15px}#twR:not(:empty){margin-top:10px}#twR ul{margin:6px 0 0;padding-left:20px}#twR summary{cursor:pointer;padding:8px 0;font-weight:600}#twR button{margin:6px 6px 0 0}</style>
 <style>
-#out{position:sticky;top:16px;align-self:start}.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bar .main{margin-left:auto}
+#out{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;scrollbar-gutter:stable;padding:0 8px 24px 0}.bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-bottom:4px}.bar #go{margin-left:auto}
 #al{margin:0 0 14px;padding:0;list-style:none}#al li{padding:7px 0;border-bottom:1px solid var(--line)}#al li.bad{color:var(--red);font-weight:600}
 #view{max-height:none}canvas{display:block;width:100%;height:auto;border:1px solid var(--line)}
 #mail,#rem{height:70vh;line-height:1.5}#msg:empty{display:none}#msg{margin:8px 0;color:var(--soft)}[hidden]{display:none!important}
-@media(max-width:860px){#out{position:static}}
+@media(max-width:860px){#out{position:static;max-height:none;overflow:visible;padding:0}.bar{position:static}}
 </style>
-<section id="out"><div class="bar"><button id="tI" aria-selected="true">Infographic</button><button id="tC" aria-selected="false">Dates calendar</button><button id="tE" aria-selected="false">Email</button><button id="tR" aria-selected="false" hidden>Reminders</button><button class="main" id="go">Download image</button></div>
+<section id="out"><div class="bar"><button id="tI" aria-selected="true">Infographic</button><button id="tC" aria-selected="false">Dates calendar</button><button id="tE" aria-selected="false">Email</button><button id="tR" aria-selected="false" hidden>Reminders</button><button class="main" id="go">Download JPG</button><button class="main" id="goP">Download PDF</button></div>
 <p id="msg" role="status"></p>
 <ul id="al" aria-label="Before you send"></ul>
 <div id="vI"><canvas id="cv" role="img" aria-label="Moving calendar infographic; the email has the same dates as text"></canvas></div>
@@ -102,10 +102,14 @@ const F=[
 ['Payments',[['pay','','pay','w'],['bond','Bond','chk','w',0,0,s=>s.dir=='bo'],['big','Larger truck in Mexico','sel','w',PAYOPT,0,s=>s.dir!='nb'],['extra','Additional space in the US truck','sel','w',PAYOPT,0,s=>pup(s)||(nb(s)&&s.dpup)]]],
 ['Customs',[['@customs'],['trans','There is transloading','chk','w'],['@transD'],['@cross']]],
 ['Delivery',[['@deliv'],['dpup','US delivery is with a PUP','chk','w',0,0,nb],['@dpick'],['unl','Client pays the unloaders in cash (Mexico)','chk','w',0,0,mxDel],['size','Shipment size after loading (ft3)','number','w',0,'Sets the cash amount for the unloaders',s=>mxDel(s)&&s.unl&&isPost(s)],['shut','Shuttle at destination (SOB)','chk','w',0,0,mxDel],['shutP','Shuttle price (MXN)','number','w',0,'PMA: fill this in with the price the crew gives you',s=>mxDel(s)&&s.shut]]],
-['PMA',[['pma','Name','text','w'],['pmail','Email','text','w'],['pwa','WhatsApp','text','w']]]];
+['PMA Team',[['pma','Name','text','w'],['pmail','Email','text','w'],['pwa','WhatsApp','text','w'],['pma2','Team member','text','w',0,'The client sees both people as “Your PMA Team”'],['pmail2','Email','text','w'],['pwa2','WhatsApp','text','w',0,'Optional']]]];
 const IDS=F.flatMap(g=>g[1]).filter(f=>f[0]&&f[0][0]!='@'&&(f[1]||f[2]=='tier')).map(f=>f[0]);
-const PMA={pma:'Laura Aguilar',pmail:'Laura.Aguilar@BestMexicoMovers.com',pwa:'+1 (929) 332-6992'};
-const BASE={profile:'std',dir:'sb',broker:'lego',truck:'t26',time:'09:00',trans:true,full:'tbd',crewSt:'tbd',docP:'both',bond:true,big:'no',extra:'no',holOn:[],holN:'',done:[],stage:'auto',step:'0',stepN:'1',place:'home',util:'both',quest:'pend',papers:'auto',menaje:'auto',nat:false,loc:'us',unl:true,shut:false,free:'',src:{},ok:{},v:9,...PMA};
+/* who works with each PMA. The client is never told who does what: both are "Your PMA Team" */
+const TEAM={Laura:['Heber Felix','Heber.Felix@BestMexicoMovers.com',''],Ariel:['Samantha Contla','Samantha.Contla@BestMexicoMovers.com',''],Ana:['Emilia Felix','Emilia.Felix@BestMexicoMovers.com',''],Hannia:['Moises Camacho','Moises.Camacho@BestMexicoMovers.com','+1 (520) 486-1110']};
+const mate=n=>{const[a,b,c]=TEAM[String(n||'').trim().split(/\s+/)[0]]||['','',''];return{pma2:a,pmail2:b,pwa2:c}};
+const team=s=>[[s.pma,s.pmail,s.pwa],[s.pma2,s.pmail2,s.pwa2]].filter(t=>t[0]);
+const PMA={pma:'Laura Aguilar',pmail:'Laura.Aguilar@BestMexicoMovers.com',pwa:'+1 (929) 332-6992',...mate('Laura')};
+const BASE={profile:'std',dir:'sb',broker:'lego',truck:'t26',time:'09:00',trans:true,full:'tbd',crewSt:'tbd',docP:'both',bond:true,big:'no',extra:'no',holOn:[],holN:'',done:[],stage:'auto',step:'0',stepN:'1',place:'home',util:'both',quest:'pend',papers:'auto',menaje:'auto',nat:false,loc:'us',unl:true,shut:false,free:'',src:{},ok:{},v:10,...PMA};
 const from=(tw,calc='')=>({...Object.fromEntries(tw.split(' ').map(k=>[k,'tw'])),...Object.fromEntries(calc.split(' ').filter(Boolean).map(k=>[k,'calc']))});
 const PUP={...BASE,done:['agr','chk'],names:'Sample & Client',imp:'Sample',truck:'drop',dropD:'2027-02-08',loadP:'2027-02-09',transD:'2027-02-25',cross:'2027-02-26',lf:'14',lfp:'100',full:'full',dropT:'08:00',dropT2:'12:00',pickD:'2027-02-11',pickT:'08:00',pickT2:'12:00',self:true,docs:'2027-01-18',inv:'2027-01-27',cartas:'2027-01-28',signed:'2027-02-01',paper:'2027-02-04',ins:'2027-02-01',own:'2027-02-04',crewSt:'ok',crewN:'Sample Movers',pro:true,packS:'2027-02-04',packE:'2027-02-05',proWhat:'the kitchen and the art',extra:'pos',big:'pos',customs:'2027-02-23',deliv:'2027-03-02'};
 let S={...BASE};
@@ -250,8 +254,8 @@ const SUM="This is only a summary of your important dates. You'll find more deta
 const SHIFT="Once your shipment reaches our customs broker, normal factors out of our control often shift the dates slightly. It happens all the time, so please don't worry. If a date changes, we'll let you know.";
 /* ---------- dibujo ---------- */
 const C={navy:'#2f5373',red:'#c73d38',gold:'#e2aa52',bg:'#eef3f7',ink:'#14202a',soft:'#46586a',line:'#a9bccd'};
-function draw(s){
- const cv=$('cv'),g=cv.getContext('2d'),W=1200,M=48,G=22,k=s.profile=='sim'?1.16:1,m=model(s);
+function draw(s,cv=$('cv'),Z=2){
+ const g=cv.getContext('2d'),W=1200,M=48,G=22,k=s.profile=='sim'?1.16:1,m=model(s);
  const font=(z,w)=>`${w} ${z}px Barlow, Arial, "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif`;
  const T=(t,x,y,w,z,wt,c,on,al='left')=>{g.font=font(z,wt);g.fillStyle=c;g.textAlign=al;g.textBaseline='alphabetic';const L=[];let l='';for(const q of String(t).split(/\s+/)){const n=l?l+' '+q:q;if(l&&g.measureText(n).width>w){L.push(l);l=q}else l=n}if(l)L.push(l);const h=z*1.28;if(on)L.forEach((a,i)=>g.fillText(a,x,y+z+i*h));return L.length*h};
  const box=(x,y,w,h,r,fill,st)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(st){g.strokeStyle=st;g.lineWidth=2;g.stroke()}};
@@ -306,8 +310,8 @@ function draw(s){
   const notes=(y,on)=>{y+=26;y+=T('📌 Notes',M,y,W-2*M,30,700,C.ink,on)+14;for(let i=0;i<N.length;i+=per){const Q=N.slice(i,i+per),w=(W-2*M-G*(Q.length-1))/Q.length,H=Math.max(...Q.map(q=>hh(q,0,0,w,0)));if(on)Q.forEach((q,j)=>{const X=M+j*(w+G);box(X,y,w,H,14,'#fff');hh(q,X,y,w,1)});y+=H+G}return y+10};
   y+=14;if(on){const e=notes(y,0);g.fillStyle='#d3dfe9';g.fillRect(0,y,W,e-y)}y=notes(y,on);
   
-  if(on){g.fillStyle=C.navy;g.fillRect(0,y,W,1e3)}y+=20;y+=T(`We're with you every step of the way, ${s.names||'—'}!`,W/2,y,W-2*M,27,700,'#fff',on,'center')+2;y+=T([s.pma,s.pmail,s.pwa&&'WhatsApp '+s.pwa].filter(Boolean).join('  ·  '),W/2,y,W-2*M,20,400,'#fff',on,'center');return y+20};
- const H=Math.ceil(pass(0));cv.width=W*2;cv.height=H*2;g.scale(2,2);g.fillStyle=C.bg;g.fillRect(0,0,W,H);pass(1);return m}
+  if(on){g.fillStyle=C.navy;g.fillRect(0,y,W,1e3)}y+=20;y+=T(`We're with you every step of the way, ${s.names||'—'}!`,W/2,y,W-2*M,27,700,'#fff',on,'center')+2;y+=8+T('Your PMA Team',W/2,y+8,W-2*M,21,700,'#fff',on,'center');team(s).forEach(t=>y+=4+T([t[0],t[1],t[2]&&'WhatsApp '+t[2]].filter(Boolean).join('  ·  '),W/2,y+4,W-2*M,20,400,'#fff',on,'center'));return y+22};
+ const H=Math.ceil(pass(0));cv.width=W*Z;cv.height=Math.ceil(H*Z);g.scale(Z,Z);g.fillStyle=C.bg;g.fillRect(0,0,W,H);pass(1);return m}
 /* ---------- email ---------- */
 function email(s){ // template "Updated Checklist (Next steps)" de BMM, más los pasos agregados
  const L=[],o=(d,t,n)=>d&&(!s.post||(d>=today()&&d>lend(s)))&&L.push([d,L.length,t,n]),b=start(s),c=s.customs,stor=s.place=='stor'&&!term(s),hs=stor?'storage unit':'house';
@@ -365,9 +369,10 @@ ${s.holN?'NOTE: '+s.holN+'\n\n':''}${s.post&&!s.deliv&&cash(s)?'NOTE: For delive
 
 Best,
 
-${s.pma||''}
-Personal Moving Assistant
-${[s.pmail,s.pwa&&'WhatsApp '+s.pwa].filter(Boolean).join('\n')}`}
+${team(s).map(t=>t[0]).join(' & ')}
+Your PMA Team
+
+${team(s).map(t=>`${t[0]}: ${[t[1],t[2]&&'WhatsApp '+t[2]].filter(Boolean).join(' | ')}`).join('\n')}`}
 /* ---------- recordatorios (perfil CYA) ---------- */
 function reminders(s){const m=model(s),by={},hoy=iso(new Date()),nm=(s.names||'[MISSING]').replace(' & ',' and '),b=start(s);
  m.E.filter(x=>x.by=='you'&&x.d>=hoy).forEach(x=>(by[x.d]??=[]).push(`${x.t}. ${x.base}${x.late&&!x.more?' '+x.late:x.more?' '+x.more:''}`));
@@ -417,7 +422,7 @@ function build(){$('form').innerHTML=F.map(([t,fs])=>`<fieldset${t[1]=='a'&&t[0]
  /* data-k: d = copy in Dates, c = copy in its own section */
  const K=TWIN.has(id)?` data-k="${dt?'d':'c'}"`:'',I=cp?`id="m-${id}" data-m="${id}"`:`id="${id}"`;
  const ov=0,ro=(k,t)=>`<div class="w dr" data-f="${k}"${K}><span class="ic" aria-hidden="true">${EV[k][0]}</span><div class="dl"><b>${t}</b><small data-wd="${k}"></small><small class="iss" data-is="${k}"></small></div><output class="calc" data-o="${k}"></output><div class="tag"></div></div>`,hi=h&&!ov?`<small>${esc(h)}</small>`:'',at=`data-f="${id}"${K} class="${ov&&ty=='date'?'':w||''}"`,tag='<div class="tag"></div>';
- if(ty=='h')return`<b class="w sub">${l}</b>`;if(ty=='dh')return`<span class="w hint aux">Fill in all the dates here to see the whole move. If something doesn’t make sense, it shows in red here and in the calendar. The dates of insurance, packing, loading, customs and delivery appear again in their own section, and both places stay the same.</span><div class="w aux" id="calS"></div>`;
+ if(ty=='h')return`<b class="w sub">${l}</b>`;if(ty=='dh')return`<span class="w hint aux">Fill in all the dates here to see the whole move. If something doesn’t make sense, it shows in red here and in the calendar. The dates of insurance, packing, loading, customs and delivery appear again in their own section, and both places stay the same.</span><button type="button" class="w aux" id="seeC">See these dates in the calendar</button><div class="w aux" id="calS"></div>`;
  if(id=='btn')return`<div class="w aux"><button type="button" id="sug">Suggest dates from loading day</button><span class="hint" id="sugH"></span></div>`;
  if(ty=='inv')return ro('pinv','Send Packing Inventory');if(ty=='done')return`<div class="w aux"><b>Already done</b><span class="hint">Anything you check won’t appear.</span><div class="g">${Object.entries(DONE).map(([k,v])=>`<label class="c"><input type="checkbox" data-done="${k}">${v}</label>`).join('')}</div></div>`;if(ty=='xt')return`<div class="w aux" id="xt"><b>Additional charges (Section 4.E)</b><span class="hint">Copy the prices from the client’s agreement. The client only sees the sizes with a price.</span><div class="xr"><span id="xt0"></span><b>No charge</b></div></div>`;if(ty=='tier')return`<div class="w" data-f="${id}"><label class="xr"><span id="l-${id}"></span><input type="number" min="0" id="${id}" placeholder="USD"></label><div class="tag"></div></div>`;if(ty=='hols')return`<span class="w hint aux">Nothing is selected automatically. Select only the holidays that apply to this move or affect its dates. Only those appear in the infographic.</span><div class="w aux" id="holB"></div>`;
  if(id=='btn2')return`<div class="w aux"><button type="button" id="sug2">Suggest transload, crossing and delivery</button><span class="hint" id="sugH2"></span></div>`;
@@ -475,18 +480,18 @@ build();
 $('form').onsubmit=e=>e.preventDefault();
 $('form').onclick=e=>{const k=e.target.dataset?.ok;if(!k)return;S.ok[k]=String(val(k,norm(S)));render();[...document.querySelectorAll('[data-ok]')].find(b=>b.offsetParent)?.focus({preventScroll:true})};
 for(const k of['tw','calc','add'])$('f-'+k).onclick=()=>setF(k);$('f-all').onclick=()=>setF(flt);
-$('form').oninput=e=>{const x=e.target;if(x.dataset.h){S.holOn=x.checked?[...S.holOn,x.dataset.h]:S.holOn.filter(i=>i!=x.dataset.h);render();document.querySelector(`[data-h="${x.dataset.h}"]`)?.focus();return}if(x.dataset.done){const k=x.dataset.done;delete S.src['done:'+k];S.done=x.checked?[...S.done,k]:S.done.filter(i=>i!=k);render();return}const id=x.dataset.m||x.id;if(!id)return;delete S.src[id];delete S.ok[id];S[id]=x.type=='checkbox'?x.checked:x.value;if(id=='nat'&&!x.checked&&S.docP=='pass'){S.docP='both';put1($('docP'),'docP')}twins(id).forEach(e=>e!=x&&put1(e,id));
+$('form').oninput=e=>{const x=e.target;if(x.dataset.h){S.holOn=x.checked?[...S.holOn,x.dataset.h]:S.holOn.filter(i=>i!=x.dataset.h);render();document.querySelector(`[data-h="${x.dataset.h}"]`)?.focus();return}if(x.dataset.done){const k=x.dataset.done;delete S.src['done:'+k];S.done=x.checked?[...S.done,k]:S.done.filter(i=>i!=k);render();return}const id=x.dataset.m||x.id;if(!id)return;delete S.src[id];delete S.ok[id];S[id]=x.type=='checkbox'?x.checked:x.value;if(id=='nat'&&!x.checked&&S.docP=='pass'){S.docP='both';put1($('docP'),'docP')}if(id=='pma'&&mate(x.value).pma2){Object.assign(S,mate(x.value));for(const k of['pma2','pmail2','pwa2'])put1($(k),k)}twins(id).forEach(e=>e!=x&&put1(e,id));
  if(id=='dir'&&nb(S)&&pup(S)){S.truck='rabon';twins('truck').forEach(e=>put1(e,'truck'))}
  if(x.id=='crew'&&x.checked&&!S.crewT){S.crewT=S.time;$('crewT').value=S.crewT}render()};
 $('sug').onclick=()=>{const put=(k,v)=>{S[k]=v;S.src[k]='calc';delete S.ok[k]};if(canSug(S))for(const k in OFFSETS)put(k,add(S.load,OFFSETS[k]));const b=start(S);S.own=S.cartas=S.mailD='';put('ins',biz(add(S.pro&&S.packS||b,-INS_BEFORE)));if(live(S))put('paper',biz(add(b,-PAPER_BEFORE)));fill();render()};
 $('sug2').onclick=()=>{const a=after(S);for(const k in a)if(a[k]||k=='transD'){S[k]=a[k]||'';S.src[k]='calc';delete S.ok[k]}fill();render()};
 for(const[k,v]of[['pB',PUP],['pN',BASE]])$(k).onclick=()=>{$('twR').textContent='';$('twQ').value='';load(v)};
-function go(t){tab=t;for(const k of'ICER'){$('v'+k).hidden=t!=k;$('t'+k).setAttribute('aria-selected',t==k)}$('go').textContent={I:'Download image',C:'Download image',E:'Copy email',R:'Copy all'}[t];$('msg').textContent='';$('al').hidden=t=='C'}
+function go(t){tab=t;for(const k of'ICER'){$('v'+k).hidden=t!=k;$('t'+k).setAttribute('aria-selected',t==k)}$('go').textContent={I:'Download JPG',C:'Download JPG',E:'Copy email',R:'Copy all'}[t];$('msg').textContent='';$('al').hidden=t=='C';$('goP').hidden=t=='E'||t=='R';$('out').scrollTop=0}
 $('tR').onclick=()=>go('R');
-$('tI').onclick=()=>{auto=0;go('I')};$('tE').onclick=()=>{auto=0;go('E')};$('tC').onclick=()=>{auto=0;go('C')};
-/* wide screen: the calendar shows on the right while the dates are on screen. Phone: it goes inside the dates section */
-let auto=0;const mq=matchMedia('(max-width:860px)'),place=()=>{$(mq.matches?'calS':'vC').append($('cal'));$('tC').hidden=mq.matches;if(mq.matches&&tab=='C')go('I')};mq.onchange=place;place();
-new IntersectionObserver(E=>{if(mq.matches)return;const v=E.at(-1).isIntersecting;if(v&&tab=='I'){auto=1;go('C')}else if(!v&&auto&&tab=='C'){auto=0;go('I')}},{rootMargin:'-35% 0px -60% 0px'}).observe($('dts'));
+$('tI').onclick=()=>{go('I')};$('tE').onclick=()=>{go('E')};$('tC').onclick=()=>{go('C')};
+/* wide screen: the calendar is a tab on the right. Phone: it goes inside the dates section */
+const mq=matchMedia('(max-width:860px)'),place=()=>{$(mq.matches?'calS':'vC').append($('cal'));$('tC').hidden=$('seeC').hidden=mq.matches;if(mq.matches&&tab=='C')go('I')};mq.onchange=place;place();
+$('seeC').onclick=()=>go('C');
 $('cal').onclick=e=>{const k=e.target.closest('[data-go]')?.dataset.go;if(!k)return;if(flt)setF(flt);const r=document.querySelector(`#dts [data-f="${k}"]`);if(!r)return;r.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});r.querySelector('input')?.focus({preventScroll:true});r.classList.add('hit');setTimeout(()=>r.classList.remove('hit'),1600)};
 $('form').addEventListener('focusout',e=>{if(e.target.type=='date')put1(e.target,e.target.dataset.m||e.target.id)});
 /* ---------- Teamwork: solo lectura, con la cuenta de quien abre la página ---------- */
@@ -496,7 +501,7 @@ const T24=v=>{const m=/(\d{1,2})(?::(\d\d))?\s*([ap])?/i.exec(v||'');if(!m)retur
 const TAG={bo:93783,nb:93784,term:96450,stor:96892},REL=/^(wife|husband|spouse|partner|son|daughter|mother|father|friend|espos[oa]|hij[oa])$/i;
 const person=v=>{for(const g of String(v||'').split(/\s*[|,;]\s*|\s+[-–]\s+/)){const w=g.trim().split(/\s+/)[0];if(w&&/^\p{L}+$/u.test(w)&&!REL.test(w))return w}return''};
 const noteDate=(t,re,ref)=>{const m=re.exec(t||'');if(!m||!ref)return'';const i='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(m[1].slice(0,3).toLowerCase());if(i<0)return'';let y=+ref.slice(0,4);if(i<+ref.slice(5,7)-7)y++;return iso(new Date(y,i,+m[2]))};
-function apply(p,vals,tasks,people,miles){let mark='tw';const same=S.pid==p.id,src=same?{...S.src}:{},V=Object.fromEntries(vals.map(v=>[v.customfieldId??v.customfield?.id,v.value])),dt=v=>/^\d{4}-\d\d-\d\d/.exec(v||'')?.[0]||'',raw=same?{...S,done:[...S.done],ok:{...S.ok}}:{...BASE,ok:{},pid:p.id,pma:S.pma,pmail:S.pmail,pwa:S.pwa},o=new Proxy(raw,{set(t,k,v){if(k!='done'&&(t[k]!==v||!src[k]))src[k]=mark;t[k]=v;return true}}),L=[],tg=(p.tags||[]).map(t=>t.id),has=k=>tg.includes(TAG[k]);
+function apply(p,vals,tasks,people,miles){let mark='tw';const same=S.pid==p.id,src=same?{...S.src}:{},V=Object.fromEntries(vals.map(v=>[v.customfieldId??v.customfield?.id,v.value])),dt=v=>/^\d{4}-\d\d-\d\d/.exec(v||'')?.[0]||'',raw=same?{...S,done:[...S.done],ok:{...S.ok}}:{...BASE,ok:{},pid:p.id,pma:S.pma,pmail:S.pmail,pwa:S.pwa,pma2:S.pma2,pmail2:S.pmail2,pwa2:S.pwa2},o=new Proxy(raw,{set(t,k,v){if(k!='done'&&(t[k]!==v||!src[k]))src[k]=mark;t[k]=v;return true}}),L=[],tg=(p.tags||[]).map(t=>t.id),has=k=>tg.includes(TAG[k]);
  const MS=n=>miles.find(m=>m.name.trim().toLowerCase()==n),mdt=n=>dt(MS(n)?.deadline),done=(k,y)=>{o.done=o.done.filter(x=>x!=k);if(y){o.done.push(k);src['done:'+k]='tw'}else delete src['done:'+k]};
  if(!o.imp)o.imp=person(V[10454]);if(!o.names)o.names=[person(V[10454]),person(V[10555])].filter(Boolean).join(' & ');
  if(has('nb'))o.dir='nb';else if(has('bo'))o.dir='bo';else if(!same){mark='calc';o.dir='sb';mark='tw'}L.push('Route: '+{sb:'Southbound (no tag)',nb:'Northbound',bo:'Bonded'}[o.dir]);if(has('stor'))o.place='stor';
@@ -538,22 +543,29 @@ function apply(p,vals,tasks,people,miles){let mark='tw';const same=S.pid==p.id,s
  if(!same)for(const k of['pro','self'])if(!src[k])src[k]='calc';raw.src=src;load(raw);twSay(`${p.name}: done. Please review:`,L)}
 async function pull(id){twSay('Reading Teamwork…');const d=await tw('/timeline/cliente/'+id);apply(d.proyecto,d.valores,d.tareas,d.personas,d.hitos);
  /* the client sees the contact details of their own PMA */
- if(d.pma?.nombre&&S.pma!=d.pma.nombre){S.pma=d.pma.nombre;S.pmail=d.pma.correo||'';S.pwa=d.pma.telefono||'';fill();render()}}
+ if(d.pma?.nombre&&S.pma!=d.pma.nombre){S.pma=d.pma.nombre;S.pmail=d.pma.correo||'';S.pwa=d.pma.telefono||'';Object.assign(S,mate(S.pma));fill();render()}}
 const twErr=e=>twSay(e?.status==401?'Your session ended. Go back to BMM Docs and sign in again.':e?.status==404?'That client is no longer active in Teamwork. Reload the page.':'Couldn’t read Teamwork. Please try again, or fill in the details by hand.');
 $('twB').onclick=async()=>{const id=$('twQ').value;if(!id){twSay('Choose a client.');return}$('twB').disabled=true;try{await pull(id)}catch(e){twErr(e)}$('twB').disabled=false};
 tw('/timeline/clientes').then(({clientes})=>{const q=$('twQ');q.replaceChildren(new Option('Choose a client',''),...clientes.map(c=>new Option(c.nombre,c.id)));q.disabled=false},e=>{$('twQ').options[0].text='Not available';twErr(e)});
 const save=(name,b)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('go').onclick=async()=>{const say=t=>$('msg').textContent=t;try{
- if(tab!='I'){await navigator.clipboard.writeText($(tab=='E'?'mail':'rem').value);say('Text copied.');return}
- const b=await new Promise(r=>$('cv').toBlob(r,'image/png'));if(!b)throw 0;save(`Moving timeline - ${(S.names||'client').replace(/&/g,'and').replace(/[^\p{L}\d ._-]/gu,'')}.png`,b);say('Image ready.')}
- catch{say(tab!='I'?'Couldn’t copy. Select the text and copy it.':'Couldn’t download. Right-click the image and save it.')}};
+/* the picture on screen is lighter; the file is drawn again, larger. If the browser can't make it that big, try smaller */
+async function big(Z){for(const z of[Z,3,2]){const c=document.createElement('canvas');draw(norm(S),c,z);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.93)),d=b&&{b,w:c.width,h:c.height};c.width=c.height=0;if(d)return d}throw 0}
+/* one-page PDF, letter width, as tall as the infographic */
+async function pdf({b,w,h}){const E=new TextEncoder,P=[],at=[];let n=0;const put=x=>{const u=typeof x=='string'?E.encode(x):x;P.push(u);n+=u.length},obj=(i,...x)=>{at[i]=n;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')},H=(612*h/w).toFixed(2),c=`q 612 0 0 ${H} 0 0 cm /I Do Q`;
+ put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 ${H}]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>`);
+ obj(4,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.size}>>stream\n`,new Uint8Array(await b.arrayBuffer()),'\nendstream');obj(5,`<</Length ${c.length}>>stream\n${c}\nendstream`);
+ const x=n;put('xref\n0 6\n0000000000 65535 f \n'+at.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(P,{type:'application/pdf'})}
+const say=t=>$('msg').textContent=t,down=async(ext,f)=>{say('Preparing the file…');$('go').disabled=$('goP').disabled=true;await new Promise(r=>setTimeout(r,30));try{save(`Moving timeline - ${(S.names||'client').replace(/&/g,'and').replace(/[^\p{L}\d ._-]/gu,'')}.${ext}`,await f());say(ext.toUpperCase()+' ready.')}catch{say('Couldn’t download. Please try again.')}$('go').disabled=$('goP').disabled=false};
+$('goP').onclick=()=>down('pdf',async()=>pdf(await big(4)));
+$('go').onclick=async()=>{if(tab=='I'||tab=='C')return down('jpg',async()=>(await big(3)).b);try{await navigator.clipboard.writeText($(tab=='E'?'mail':'rem').value);say('Text copied.')}catch{say('Couldn’t copy. Select the text and copy it.')}};
 const boot=d=>{let o=d&&d.truck?d:null;try{o??=JSON.parse(localStorage.getItem('tl1'))}catch{}
  if(o&&o.v==5)o={...BASE,...o,menaje:o.menaje===true?'yes':'auto',v:6};
  if(o&&o.v&&o.v<5){o={...BASE,...o,menaje:o.menaje===true?'yes':'auto',v:6};const a=after(o);if(a&&!o.cross){o.cross=a.cross;if(!o.transD)o.transD=a.transD||''}}
  if(o&&o.v==6)o={...BASE,...o,v:7};
  if(o&&o.v==7)o={...BASE,...o,v:8};
  if(o&&o.v==8){o={...BASE,...o,holOn:[],v:9};delete o.holOff}
- if(o&&!o.v){const n={...BASE,...o,v:9,holOn:[]};if(o.proD)n.packS=n.packE=o.proD;o=n}load(o||BASE);
+ if(o&&o.v==9)o={...o,...mate(o.pma),v:10};
+ if(o&&!o.v){const n={...BASE,...o,...mate(o.pma),v:10,holOn:[]};if(o.proD)n.packS=n.packE=o.proD;o=n}load(o||BASE);
  Promise.all([400,500,600,700].map(w=>document.fonts.load(`${w} 20px Barlow`))).then(render,()=>{});$('logo').decode?.().then(render,()=>{})};
 boot();
 }
