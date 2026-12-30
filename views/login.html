@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>BMM · Entrar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #FBF3E7; color: #2B2320; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { width: 100%; max-width: 380px; background: #fff; border: 1px solid #E7DCC9; border-radius: 14px; padding: 28px 22px; }
+  .brand { margin: 0; font-size: 14px; font-weight: 700; color: #C22568; }
+  h1 { margin: 6px 0 20px; font-size: 24px; }
+  label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  input { width: 100%; padding: 12px; font-size: 16px; border: 1.5px solid #B9A98F; border-radius: 8px; background: #FBF3E7; color: inherit; }
+  button { width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 8px; background: #C22568; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button:hover { background: #A11C55; }
+  :focus-visible { outline: 3px solid #2B2320; outline-offset: 2px; }
+  .mensaje { margin: 12px 0 0; color: #B03024; font-size: 15px; font-weight: 600; }
+  .mensaje:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Best Mexico Movers</p>
+  <h1>Generador de documentos</h1>
+  <form method="post" action="/login">
+    <label for="password">Contraseña del equipo</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+    <button type="submit">Entrar</button>
+    <p class="mensaje" role="alert">{{MENSAJE}}</p>
+  </form>
+</main>
+</body>
+</html>

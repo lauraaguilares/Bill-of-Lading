@@ -88,6 +88,15 @@ respuesta puede tardar hasta 50 segundos — el timeout de `curl` en el workflow
 soportarlo sin problema, pero si ves fallos intermitentes en el chequeo diario, esa es la
 causa más probable.
 
+## Contraseña de equipo
+
+Toda la plataforma pide una contraseña compartida (`middleware/acceso.js`). Se configura en
+Render → **Environment** con la variable `TEAM_PASSWORD` (mínimo 12 caracteres). Si falta, la
+plataforma se queda cerrada. La sesión dura 30 días en cada navegador, y cambiar la variable
+cierra la sesión de todos. Las rutas `/cron/*` no la piden: usan `CRON_SECRET`.
+
+Para correr localmente: `TEAM_PASSWORD="una-clave-de-prueba" node server.js`
+
 ## Automatización de correo (BOL 7 días antes de la carga)
 
 Todos los días a la hora configurada, un workflow de GitHub Actions llama a un endpoint del

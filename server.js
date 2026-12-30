@@ -33,8 +33,10 @@ const { WEEKLY_TIPOS } = require('./config/weeklyConfig');
 const { enviarCorreo } = require('./generators/mailTransport');
 const { parsearContrato } = require('./generators/contractParser');
 const { generateAdditionalCostsPDF } = require('./generators/generateAdditionalCosts');
+const { instalarAcceso } = require('./middleware/acceso');
 
 const app = express();
+instalarAcceso(app); // va primero: lo que se registre antes quedaría sin contraseña
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
