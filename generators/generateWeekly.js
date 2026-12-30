@@ -328,4 +328,4 @@ async function listarFiltrosDisponibles(tipo, sourceFilePath) {
   return Array.from(valores.values()).sort();
 }
 
-module.exports = { generateWeekly, generateWeeklyImage, listarFiltrosDisponibles, leerPasteHere, normalizar };
+module.exports = { EXCLUSIONES_POR_TIPO, generateWeekly, generateWeeklyImage, listarFiltrosDisponibles, leerPasteHere, normalizar };

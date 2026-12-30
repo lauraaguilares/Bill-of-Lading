@@ -1,4 +1,4 @@
-# BMM Document Generator
+# BMM Docs
 
 Backend único para generar documentos automáticamente a partir de datos (empieza con el
 Bill of Lading; se agregarán más tipos de documento con el mismo patrón).
@@ -87,6 +87,20 @@ GitHub Actions llama al endpoint del cron mientras el servicio está dormido, es
 respuesta puede tardar hasta 50 segundos — el timeout de `curl` en el workflow debería
 soportarlo sin problema, pero si ves fallos intermitentes en el chequeo diario, esa es la
 causa más probable.
+
+## Fuente de datos: Teamwork
+
+Los clientes se leen directo de Teamwork (`generators/teamworkSource.js`, solo lectura). El mapeo
+de campos y las categorías que cuentan como clientes activos están en `config/teamworkConfig.js`.
+Variables en Render: `TEAMWORK_API_KEY` y `TEAMWORK_SITE` (`https://bestmexicomovers.eu.teamwork.com`).
+Si faltan, se usa el archivo de Drive (`DROPBOX_MASTER_URL`). Para volver a Drive sin tocar código:
+`FUENTE_DATOS=drive`.
+
+## Cambios desde las últimas weeklies
+
+En la pestaña Weekly (y adjunto en el correo de los lunes) sale lo que se capturó en Teamwork desde
+una fecha: dato nuevo, quién, cuándo y a quién avisar. Teamwork no guarda el valor anterior ni la
+fecha de cambios en tags, categoría o dueño del proyecto.
 
 ## Contraseña de equipo
 

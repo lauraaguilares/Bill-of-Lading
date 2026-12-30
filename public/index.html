@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMM · Generador de documentos</title>
+<title>BMM Docs</title>
 <style>
   :root {
     --cream: #FBF3E7;
@@ -91,7 +91,7 @@
     color: var(--ink-soft);
     margin: -4px 0 12px;
   }
-  input[type="file"], select, input[type="text"] {
+  input[type="file"], select, input[type="text"], input[type="date"] {
     width: 100%;
     padding: 10px 12px;
     border: 1.5px solid var(--line);
@@ -145,6 +145,13 @@
   #status.ok { color: #2E7D4F; font-weight: 600; }
   .two-stop-fields { display: none; }
   .two-stop-fields.visible { display: block; }
+  #cambiosStatus { margin-top: 14px; font-size: 14px; font-weight: 600; }
+  #cambiosStatus.error { color: var(--error); }
+  #cambiosLista h3 { margin: 16px 0 4px; font-size: 15px; }
+  #cambiosLista ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; }
+  #cambiosLista li { margin-bottom: 8px; overflow-wrap: anywhere; }
+  #cambiosLista small { display: block; color: var(--ink-soft); font-size: 13px; }
+  #cambiosExcel { margin-top: 10px; color: var(--pink-dark); font-weight: 600; }
   footer {
     text-align: center;
     font-size: 12px;
@@ -157,8 +164,8 @@
 
 <header>
   <div class="brand">Best Mexico Movers</div>
-  <h1>Generador de documentos</h1>
-  <p>Elige el cliente, descarga el Bill of Lading. Los datos se leen automáticamente de Drive.</p>
+  <h1>BMM Docs</h1>
+  <p>Genera los documentos de cada mudanza. Los datos se leen automáticamente.</p>
 </header>
 
 <main>
@@ -173,7 +180,7 @@
   <div id="bolSection">
   <div class="card">
     <div class="step-label"><span class="dot">1</span> Fuente de datos</div>
-    <div id="driveStatus" class="hint">Cargando clientes desde Drive…</div>
+    <div id="driveStatus" class="hint">Cargando clientes…</div>
     <button type="button" id="btnReintentarDrive" style="display:none; margin-top:8px;">Reintentar</button>
     <p class="hint" style="margin-top:14px;">
       <a href="#" id="toggleUpload">¿Prefieres subir un archivo distinto por esta vez?</a>
@@ -237,6 +244,17 @@
       <button id="btnGenerarWeekly" disabled>Selecciona una opción primero</button>
       <div id="weeklyStatus"></div>
     </div>
+
+    <div class="card">
+      <div class="step-label">Cambios desde las últimas weeklies</div>
+      <label for="cambiosDesde">Mostrar cambios desde</label>
+      <input type="date" id="cambiosDesde" />
+      <p class="hint">Teamwork guarda el dato nuevo, quién lo capturó y cuándo, pero no el dato anterior. Los cambios de tags, categoría o PMA no aparecen.</p>
+      <button type="button" id="btnCambios">Ver cambios</button>
+      <div id="cambiosStatus" role="status"></div>
+      <div id="cambiosLista"></div>
+      <a id="cambiosExcel" style="display:none;">Descargar en Excel</a>
+    </div>
   </div>
 
   <div id="costsSection" style="display:none;">
@@ -263,7 +281,7 @@
   </div>
 </main>
 
-<footer>BMM Document Generator · <a href="/logout">Cerrar sesión</a></footer>
+<footer>BMM Docs · <a href="/logout">Cerrar sesión</a></footer>
 
 <script>
   const tabCosts = document.getElementById('tabCosts');
@@ -426,7 +444,7 @@
     try {
       const res = await fetch('/weekly/filtros?tipo=' + weeklyTipoSelect.value);
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'No se pudo leer el archivo de Drive.');
+      if (!res.ok) throw new Error(data.error || 'No se pudieron leer los datos.');
 
       weeklyFormatoActual = data.formatoSalida;
       weeklyFormatoHint.textContent = data.formatoSalida === 'imagen'
@@ -505,6 +523,59 @@
     }
   });
 
+  // --- Cambios en Teamwork ---
+  const cambiosDesde = document.getElementById('cambiosDesde');
+  const btnCambios = document.getElementById('btnCambios');
+  const cambiosStatus = document.getElementById('cambiosStatus');
+  const cambiosLista = document.getElementById('cambiosLista');
+  const cambiosExcel = document.getElementById('cambiosExcel');
+  {
+    const d = new Date();
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    cambiosDesde.value = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  }
+  const crear = (tag, texto, clase) => {
+    const e = document.createElement(tag);
+    if (texto) e.textContent = texto;
+    if (clase) e.className = clase;
+    return e;
+  };
+  btnCambios.addEventListener('click', async () => {
+    btnCambios.disabled = true;
+    cambiosStatus.className = '';
+    cambiosStatus.textContent = 'Buscando cambios en Teamwork…';
+    cambiosLista.replaceChildren();
+    cambiosExcel.style.display = 'none';
+    try {
+      const res = await fetch('/cambios?desde=' + cambiosDesde.value);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'No se pudieron leer los cambios.');
+      cambiosStatus.textContent = data.cambios.length ? data.cambios.length + ' cambios' : 'No hay cambios desde esa fecha.';
+      let ul = null;
+      let anterior = null;
+      data.cambios.forEach((c) => {
+        if (c.cliente !== anterior) {
+          anterior = c.cliente;
+          cambiosLista.append(crear('h3', c.cliente + (c.nuevo ? ' (cliente nuevo)' : '')));
+          ul = crear('ul');
+          cambiosLista.append(ul);
+        }
+        const li = crear('li');
+        li.append(crear('b', c.columna + ': '), c.valor, crear('small', c.cuando + ' · ' + c.quien + (c.avisar ? ' · Avisar a: ' + c.avisar : '')));
+        ul.append(li);
+      });
+      if (data.cambios.length) {
+        cambiosExcel.href = '/cambios?format=xlsx&desde=' + data.desde;
+        cambiosExcel.style.display = 'inline-block';
+      }
+    } catch (err) {
+      cambiosStatus.textContent = err.message;
+      cambiosStatus.className = 'error';
+    } finally {
+      btnCambios.disabled = false;
+    }
+  });
+
   const driveStatus = document.getElementById('driveStatus');
   const btnReintentarDrive = document.getElementById('btnReintentarDrive');
   const toggleUpload = document.getElementById('toggleUpload');
@@ -542,6 +613,7 @@
       opt.value = c.row;
       opt.textContent = c.clientName + (c.tags ? ' (' + c.tags + ')' : '');
       opt.dataset.tags = c.tags.toLowerCase();
+      opt.dataset.nombre = c.clientName;
       clienteSelect.appendChild(opt);
     });
     clienteSelect.disabled = false;
@@ -550,7 +622,7 @@
   // --- Carga automática desde Drive al abrir la página ---
   async function cargarDesdeDrive() {
     fuente = 'drive';
-    driveStatus.textContent = 'Cargando clientes desde Drive…';
+    driveStatus.textContent = 'Cargando clientes…';
     btnReintentarDrive.style.display = 'none';
     clienteSelect.disabled = true;
     clienteSelect.innerHTML = '<option value="">Cargando…</option>';
@@ -558,12 +630,12 @@
     try {
       const res = await fetch('/parse-drive');
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'No se pudo leer el archivo de Drive.');
+      if (!res.ok) throw new Error(data.error || 'No se pudieron leer los datos.');
 
-      driveStatus.textContent = 'Clientes cargados desde Drive ✓ (' + data.clientes.length + ' embarques)';
+      driveStatus.textContent = 'Clientes cargados desde ' + data.fuente + ' ✓ (' + data.clientes.length + ' embarques)';
       poblarClientes(data.clientes);
     } catch (err) {
-      driveStatus.textContent = 'No se pudo cargar desde Drive: ' + err.message;
+      driveStatus.textContent = 'No se pudieron cargar los clientes: ' + err.message;
       btnReintentarDrive.style.display = 'inline-block';
       clienteSelect.innerHTML = '<option value="">Usa "subir un archivo" mientras tanto…</option>';
     }
@@ -579,7 +651,7 @@
     uploadFallback.style.display = visible ? 'none' : 'block';
     toggleUpload.textContent = visible
       ? '¿Prefieres subir un archivo distinto por esta vez?'
-      : 'Ocultar (seguir usando Drive)';
+      : 'Ocultar (seguir con los datos automáticos)';
   });
 
   archivoInput.addEventListener('change', async () => {
@@ -635,6 +707,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             fila: clienteSelect.value,
+            cliente: clienteSelect.options[clienteSelect.selectedIndex].dataset.nombre,
             segundaDireccionPickup1: stop1 || undefined,
             segundaDireccionPickup2: stop2 || undefined,
           }),

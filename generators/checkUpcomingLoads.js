@@ -150,7 +150,7 @@ async function enviarBOLPorCorreo(shipment, archivoPath, gmailUser) {
     from: 'onboarding@resend.dev',
     to: gmailUser,
     subject: `BOL listo para ${pma.nombre} — ${shipment.clientName} (carga en 7 días)`,
-    text: `BOL de ${shipment.clientName}, cuya carga es en 7 días.\nPMA asignado: ${pma.nombre} — reenviar a: ${pma.correo || '(sin correo configurado)'}\n\nGenerado automáticamente por BMM Document Generator.`,
+    text: `BOL de ${shipment.clientName}, cuya carga es en 7 días.\nPMA asignado: ${pma.nombre} — reenviar a: ${pma.correo || '(sin correo configurado)'}\n\nGenerado automáticamente por BMM Docs.`,
     attachments: [{ filename: path.basename(archivoPath), path: archivoPath }],
   });
 }
@@ -159,8 +159,8 @@ async function enviarBOLPorCorreo(shipment, archivoPath, gmailUser) {
  * Punto de entrada: descarga el archivo maestro, revisa embarques a 7 días, genera y envía.
  * Devuelve un resumen para logging/respuesta del endpoint.
  */
-async function checkUpcomingLoadsAndSend({ dropboxUrl, gmailUser }) {
-  const filePath = await descargarArchivoMaestro(dropboxUrl);
+async function checkUpcomingLoadsAndSend({ obtenerDatos, gmailUser }) {
+  const filePath = await obtenerDatos();
 
   const embarques = await embarquesProximosACargar(filePath, 7);
   const resumen = { revisados: true, encontrados: embarques.length, enviados: [], errores: [] };

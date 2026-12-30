@@ -27,8 +27,10 @@ const multer = require('multer');
 const { execFile } = require('child_process');
 const { generateBOL } = require('./generators/generateBOL');
 const { readShipmentFromSource, listClientsFromSource } = require('./generators/readShipmentFromSource');
-const { checkUpcomingLoadsAndSend, descargarArchivoMaestro } = require('./generators/checkUpcomingLoads');
+const { checkUpcomingLoadsAndSend } = require('./generators/checkUpcomingLoads');
+const { nombreFuente, obtenerDatos, confirmarFila } = require('./generators/fuenteDatos');
 const { generateWeekly, generateWeeklyImage, listarFiltrosDisponibles } = require('./generators/generateWeekly');
+const { leerCambios, generateCambios, lunesDeLaSemana } = require('./generators/generateCambios');
 const { WEEKLY_TIPOS } = require('./config/weeklyConfig');
 const { enviarCorreo } = require('./generators/mailTransport');
 const { parsearContrato } = require('./generators/contractParser');
@@ -58,16 +60,14 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.ht
  */
 /**
  * GET /parse-drive
- * Lee el archivo maestro directo desde Google Drive (la misma URL que usa el cron
- * diario) y devuelve la lista de clientes — sin que nadie tenga que subir nada a mano.
+ * Lee los clientes de Teamwork (o de Drive, ver generators/fuenteDatos.js) y devuelve la lista de clientes — sin que nadie tenga que subir nada a mano.
  */
 app.get('/parse-drive', async (req, res) => {
   try {
-    if (!process.env.DROPBOX_MASTER_URL) throw new Error('No hay un archivo maestro configurado en el servidor.');
-    const filePath = await descargarArchivoMaestro(process.env.DROPBOX_MASTER_URL);
+    const filePath = await obtenerDatos();
     const clientes = await listClientsFromSource(filePath);
     fs.unlink(filePath, () => {});
-    res.json({ clientes });
+    res.json({ clientes, fuente: nombreFuente() });
   } catch (err) {
     console.error(err);
     res.status(400).json({ error: err.message });
@@ -82,9 +82,8 @@ app.get('/parse-drive', async (req, res) => {
 app.post('/generate/bol-from-drive', async (req, res) => {
   let filePath;
   try {
-    if (!process.env.DROPBOX_MASTER_URL) throw new Error('No hay un archivo maestro configurado en el servidor.');
-    const fila = Number(req.body.fila);
-    if (!fila) throw new Error('Falta el número de fila del cliente seleccionado.');
+    const filaElegida = Number(req.body.fila);
+    if (!filaElegida) throw new Error('Falta el número de fila del cliente seleccionado.');
 
     const options = { fecha: new Date() };
     if (req.body.segundaDireccionPickup1 || req.body.segundaDireccionPickup2) {
@@ -94,7 +93,8 @@ app.post('/generate/bol-from-drive', async (req, res) => {
       ];
     }
 
-    filePath = await descargarArchivoMaestro(process.env.DROPBOX_MASTER_URL);
+    filePath = await obtenerDatos();
+    const fila = await confirmarFila(filePath, filaElegida, req.body.cliente);
     const shipment = await readShipmentFromSource(filePath, fila, options);
     const xlsxPath = await generateBOL(shipment);
 
@@ -205,7 +205,7 @@ app.get('/cron/check-upcoming-loads', async (req, res) => {
   }
   try {
     const resumen = await checkUpcomingLoadsAndSend({
-      dropboxUrl: process.env.DROPBOX_MASTER_URL,
+      obtenerDatos,
       gmailUser: process.env.GMAIL_USER,
     });
     console.log('[cron/check-upcoming-loads]', JSON.stringify(resumen));
@@ -226,9 +226,8 @@ app.get('/weekly/filtros', async (req, res) => {
   try {
     const tipo = req.query.tipo;
     if (!WEEKLY_TIPOS[tipo]) throw new Error(`Tipo de weekly desconocido: "${tipo}"`);
-    if (!process.env.DROPBOX_MASTER_URL) throw new Error('No hay un archivo maestro configurado en el servidor.');
 
-    filePath = await descargarArchivoMaestro(process.env.DROPBOX_MASTER_URL);
+    filePath = await obtenerDatos();
     const filtros = await listarFiltrosDisponibles(tipo, filePath);
     res.json({
       filtros,
@@ -255,9 +254,8 @@ app.post('/generate/weekly', async (req, res) => {
     const { tipo, filtroValor } = req.body;
     if (!WEEKLY_TIPOS[tipo]) throw new Error(`Tipo de weekly desconocido: "${tipo}"`);
     if (!filtroValor) throw new Error('Falta el valor a filtrar (transportista/broker/crew).');
-    if (!process.env.DROPBOX_MASTER_URL) throw new Error('No hay un archivo maestro configurado en el servidor.');
 
-    filePath = await descargarArchivoMaestro(process.env.DROPBOX_MASTER_URL);
+    filePath = await obtenerDatos();
 
     if (WEEKLY_TIPOS[tipo].formatoSalida === 'imagen') {
       const { pngPath } = await generateWeeklyImage(tipo, filtroValor, filePath);
@@ -265,6 +263,25 @@ app.post('/generate/weekly', async (req, res) => {
     }
     const { outPath } = await generateWeekly(tipo, filtroValor, filePath);
     return res.download(outPath);
+  } catch (err) {
+    console.error(err);
+    return res.status(400).json({ error: err.message });
+  } finally {
+    if (filePath) fs.unlink(filePath, () => {});
+  }
+});
+
+/**
+ * GET /cambios?desde=AAAA-MM-DD[&format=xlsx]
+ * Lo que se capturó o cambió en Teamwork desde esa fecha (por defecto, el último lunes).
+ */
+app.get('/cambios', async (req, res) => {
+  let filePath;
+  try {
+    const desde = req.query.desde || lunesDeLaSemana();
+    filePath = await obtenerDatos();
+    if (req.query.format === 'xlsx') return res.download((await generateCambios(filePath, desde)).outPath);
+    return res.json({ desde, cambios: await leerCambios(filePath, desde) });
   } catch (err) {
     console.error(err);
     return res.status(400).json({ error: err.message });
@@ -314,9 +331,8 @@ async function generarYEnviarTodasLasWeeklies() {
   console.log('[cron/send-weeklies] Arrancando...');
   let filePath;
   try {
-    if (!process.env.DROPBOX_MASTER_URL) throw new Error('No hay un archivo maestro configurado en el servidor.');
-    filePath = await descargarArchivoMaestro(process.env.DROPBOX_MASTER_URL);
-    console.log('[cron/send-weeklies] Archivo maestro descargado:', filePath);
+    filePath = await obtenerDatos();
+    console.log('[cron/send-weeklies] Datos leídos de', nombreFuente(), '->', filePath);
 
     const adjuntos = [];
     const resumen = { generadas: [], errores: [] };
@@ -342,6 +358,18 @@ async function generarYEnviarTodasLasWeeklies() {
       }
     }
 
+    // Cambios desde el lunes anterior. Si falla, las weeklies salen de todos modos.
+    let textoCambios = '';
+    if (nombreFuente() === 'Teamwork') {
+      try {
+        const r = await generateCambios(filePath, lunesDeLaSemana(1));
+        adjuntos.push({ filename: path.basename(r.outPath), path: r.outPath });
+        textoCambios = `\n\nCambios en Teamwork desde el ${r.desde}: ${r.total} (ver el archivo adjunto).`;
+      } catch (err) {
+        resumen.errores.push(`cambios -> ${err.message}`);
+      }
+    }
+
     console.log('[cron/send-weeklies] Generación terminada, armando correo con', adjuntos.length, 'adjuntos...');
     // WEEKLIES_RECIPIENTS: lista de correos separados por coma. Si no está configurada,
     // cae de vuelta a GMAIL_USER (comportamiento anterior) para no romper nada.
@@ -353,7 +381,7 @@ async function generarYEnviarTodasLasWeeklies() {
       from: 'onboarding@resend.dev',
       to: destinatarios,
       subject: `Weeklies del ${new Date().toLocaleDateString('en-US')} — listas para reenviar`,
-      text: `Se generaron ${resumen.generadas.length} weeklies:\n\n${resumen.generadas.join('\n')}` +
+      text: `Se generaron ${resumen.generadas.length} weeklies:\n\n${resumen.generadas.join('\n')}${textoCambios}` +
         (resumen.errores.length ? `\n\nCon errores:\n${resumen.errores.join('\n')}` : ''),
       attachments: adjuntos,
     });
@@ -437,4 +465,4 @@ app.post('/additional-costs/generate', upload.single('contrato'), async (req, re
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`BMM Document Generator escuchando en puerto ${PORT}`));
+app.listen(PORT, () => console.log(`BMM Docs escuchando en puerto ${PORT}`));

@@ -86,7 +86,8 @@ async function readShipmentFromSource(filePath, rowNumber, options = {}) {
  * Devuelve nombre completo en mayúsculas para el documento y el apellido limpio para el Order #.
  */
 function parseClientName(clientRaw) {
-  const partes = String(clientRaw).split(',').map((s) => s.trim());
+  // Las notas entre paréntesis ("(#2)", "(Previously Ernesto)") son internas: no van en el documento.
+  const partes = String(clientRaw).replace(/\([^)]*\)/g, ' ').split(',').map((s) => s.trim());
   const apellido = (partes[0] || '').replace(/\d+$/, '').trim();
   const nombre = (partes[1] || '').replace(/\d+$/, '').trim();
   const nombreCompleto = `${nombre} ${apellido}`.trim().toUpperCase();
