@@ -105,7 +105,7 @@ const F=[
 ['PMA Team',[['pma','Name','text','w'],['pmail','Email','text','w'],['pwa','WhatsApp','text','w'],['pma2','Team member','text','w',0,'The client sees both people as “Your PMA Team”'],['pmail2','Email','text','w'],['pwa2','WhatsApp','text','w',0,'Optional']]]];
 const IDS=F.flatMap(g=>g[1]).filter(f=>f[0]&&f[0][0]!='@'&&(f[1]||f[2]=='tier')).map(f=>f[0]);
 /* who works with each PMA. The client is never told who does what: both are "Your PMA Team" */
-const TEAM={Laura:['Heber Felix','Heber.Felix@BestMexicoMovers.com',''],Ariel:['Samantha Contla','Samantha.Contla@BestMexicoMovers.com',''],Ana:['Emilia Felix','Emilia.Felix@BestMexicoMovers.com',''],Hannia:['Moises Camacho','Moises.Camacho@BestMexicoMovers.com','+1 (520) 486-1110']};
+const TEAM={Laura:['Heber Felix','Heber.Felix@BestMexicoMovers.com','+52 442 272 4102'],Ariel:['Samantha Contla','Samantha.Contla@BestMexicoMovers.com','+52 447 106 0808'],Ana:['Emilia Felix','Emilia.Felix@BestMexicoMovers.com','+52 442 128 8201'],Hannia:['Moises Camacho','Moises.Camacho@BestMexicoMovers.com','+1 (520) 486-1110']};
 const mate=n=>{const[a,b,c]=TEAM[String(n||'').trim().split(/\s+/)[0]]||['','',''];return{pma2:a,pmail2:b,pwa2:c}};
 const team=s=>[[s.pma,s.pmail,s.pwa],[s.pma2,s.pmail2,s.pwa2]].filter(t=>t[0]);
 const PMA={pma:'Laura Aguilar',pmail:'Laura.Aguilar@BestMexicoMovers.com',pwa:'+1 (929) 332-6992',...mate('Laura')};
