@@ -102,6 +102,12 @@ En la pestaña Weekly (y adjunto en el correo de los lunes) sale lo que se captu
 una fecha: dato nuevo, quién, cuándo y a quién avisar. Teamwork no guarda el valor anterior ni la
 fecha de cambios en tags, categoría o dueño del proyecto.
 
+## Moving Timeline
+
+`public/timeline.html` genera el infográfico y el email de fechas para el cliente. Lee Teamwork con
+`generators/timelineSource.js`. Las reglas de fechas, pagos y documentos están dentro de la página.
+No agregar ejemplos con datos de clientes reales: el código puede ser visible para otros.
+
 ## Contraseña de equipo
 
 Toda la plataforma pide una contraseña compartida (`middleware/acceso.js`). Se configura en

@@ -31,6 +31,7 @@ const { checkUpcomingLoadsAndSend } = require('./generators/checkUpcomingLoads')
 const { nombreFuente, obtenerDatos, confirmarFila } = require('./generators/fuenteDatos');
 const { generateWeekly, generateWeeklyImage, listarFiltrosDisponibles } = require('./generators/generateWeekly');
 const { leerCambios, generateCambios, lunesDeLaSemana } = require('./generators/generateCambios');
+const { listarClientes, datosDelCliente } = require('./generators/timelineSource');
 const { WEEKLY_TIPOS } = require('./config/weeklyConfig');
 const { enviarCorreo } = require('./generators/mailTransport');
 const { parsearContrato } = require('./generators/contractParser');
@@ -268,6 +269,30 @@ app.post('/generate/weekly', async (req, res) => {
     return res.status(400).json({ error: err.message });
   } finally {
     if (filePath) fs.unlink(filePath, () => {});
+  }
+});
+
+/**
+ * Moving Timeline (public/timeline.html): lista de clientes activos y los datos de uno.
+ * Solo lectura, y solo proyectos de las categorías activas.
+ */
+app.get('/timeline/clientes', async (req, res) => {
+  try {
+    res.json({ clientes: await listarClientes() });
+  } catch (err) {
+    console.error(err);
+    res.status(502).json({ error: err.message });
+  }
+});
+
+app.get('/timeline/cliente/:id', async (req, res) => {
+  try {
+    const datos = await datosDelCliente(req.params.id);
+    if (!datos) return res.status(404).json({ error: 'Ese cliente no está entre los clientes activos.' });
+    return res.json(datos);
+  } catch (err) {
+    console.error(err);
+    return res.status(502).json({ error: err.message });
   }
 });
 

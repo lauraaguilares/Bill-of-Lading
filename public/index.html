@@ -118,11 +118,13 @@
   button:disabled { background: #D8CBB8; cursor: not-allowed; }
   .format-toggle {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 14px;
   }
   .format-toggle button {
-    flex: 1;
+    flex: 1 1 auto;
+    width: auto;
     background: var(--cream);
     color: var(--ink);
     border: 1.5px solid var(--line);
@@ -174,6 +176,7 @@
       <button type="button" id="tabBol" class="active">Bill of Lading</button>
       <button type="button" id="tabWeekly">Weekly</button>
       <button type="button" id="tabCosts">Costos Adicionales</button>
+      <button type="button" id="tabTimeline">Moving Timeline</button>
     </div>
   </div>
 
@@ -295,6 +298,9 @@
   const btnGenerarCosts = document.getElementById('btnGenerarCosts');
   const costsGenerateStatus = document.getElementById('costsGenerateStatus');
   let contratoArchivoActual = null;
+
+  // Vive en su propia página: necesita todo el ancho para el formulario y la vista previa.
+  document.getElementById('tabTimeline').addEventListener('click', () => { window.location.href = '/timeline.html'; });
 
   tabCosts.addEventListener('click', () => {
     tabCosts.classList.add('active');

@@ -88,7 +88,9 @@ function instalarAcceso(app) {
       res.set('Cache-Control', 'private, no-store');
       return next();
     }
-    if (req.method === 'GET' && req.path === '/') return res.redirect('/login');
+    // Abrir una página lleva a la entrada; los datos que pide la página reciben un 401.
+    const esPagina = req.path === '/' || req.path.toLowerCase().endsWith('.html');
+    if (req.method === 'GET' && esPagina) return res.redirect('/login');
     return res.status(401).json({ error: 'Tu sesión terminó. Recarga la página para volver a entrar.' });
   });
 }

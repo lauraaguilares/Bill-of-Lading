@@ -75,6 +75,16 @@ function formatoFecha(valor) {
   return m ? `${m[2]}/${m[3]}/${m[1]}` : String(valor);
 }
 
+/** Proyectos de las categorías activas (ver config/teamworkConfig.js). */
+async function proyectosActivos() {
+  const ids = Object.keys(CATEGORIAS);
+  const respuesta = await pedirTodo('projects.json', 'projects', { projectCategoryIds: ids.join(','), projectStatuses: 'active' });
+  // Se vuelve a filtrar aquí: si Teamwork ignorara el filtro, entrarían cientos de clientes viejos.
+  const proyectos = respuesta.filter((p) => ids.includes(String(p.category?.id)));
+  if (!proyectos.length) throw new Error('Teamwork no devolvió ningún cliente activo. Revisa que el usuario de la clave tenga acceso a los proyectos.');
+  return proyectos;
+}
+
 /**
  * Devuelve { filas, cambios }.
  *   filas: { columna: valor } por cliente, en orden alfabético.
@@ -83,14 +93,10 @@ function formatoFecha(valor) {
  * y no guarda fecha para tags, categoría ni dueño: esos cambios no aparecen aquí.
  */
 async function leerClientesDeTeamwork() {
-  const ids = Object.keys(CATEGORIAS);
-  const [respuesta, tags] = await Promise.all([
-    pedirTodo('projects.json', 'projects', { projectCategoryIds: ids.join(','), projectStatuses: 'active' }),
+  const [proyectos, tags] = await Promise.all([
+    proyectosActivos(),
     pedirTodo('tags.json', 'tags', { itemType: 'PROJECT' }),
   ]);
-  // Se vuelve a filtrar aquí: si Teamwork ignorara el filtro, entrarían cientos de clientes viejos.
-  const proyectos = respuesta.filter((p) => ids.includes(String(p.category?.id)));
-  if (!proyectos.length) throw new Error('Teamwork no devolvió ningún cliente activo. Revisa que el usuario de la clave tenga acceso a los proyectos.');
 
   const nombreTag = new Map(tags.map((t) => [t.id, t.name]));
   const personas = new Map(); // guarda la promesa, para pedir a cada persona una sola vez
@@ -182,4 +188,4 @@ async function descargarDesdeTeamwork() {
   return filePath;
 }
 
-module.exports = { descargarDesdeTeamwork, leerClientesDeTeamwork, formatoFecha };
+module.exports = { pedir, pedirTodo, proyectosActivos, descargarDesdeTeamwork, leerClientesDeTeamwork, formatoFecha };
